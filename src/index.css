@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles with professional typography */
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-100 dark:bg-neutral-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-300 dark:bg-neutral-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neutral-400 dark:bg-neutral-500;
+}
+
+/* Professional component styles */
+@layer components {
+  /* Container system */
+  .container-fluid {
+    @apply w-full px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-content {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Card system inspired by Stripe */
+  .card {
+    @apply bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-soft hover:shadow-medium transition-all duration-200;
+  }
+  
+  .card-elevated {
+    @apply bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-medium hover:shadow-large transition-all duration-200;
+  }
+  
+  .card-interactive {
+    @apply card-elevated hover:border-primary-300 dark:hover:border-primary-700 cursor-pointer transform hover:scale-[1.02] transition-all duration-200;
+  }
+
+  /* Glass morphism panels */
+  .glass-panel {
+    @apply backdrop-blur-xl bg-white/80 dark:bg-neutral-900/80 border border-white/20 dark:border-neutral-800/50 rounded-xl shadow-xl;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-lg bg-white/60 dark:bg-neutral-900/60 border border-white/30 dark:border-neutral-800/40 rounded-lg shadow-medium;
+  }
+
+  /* Button system inspired by Linear */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 hover:bg-primary-700 text-white shadow-soft hover:shadow-medium focus:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 border border-neutral-300 dark:border-neutral-600 focus:ring-primary-500;
+  }
+  
+  .btn-ghost {
+    @apply btn text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:ring-primary-500;
+  }
+
+  /* Input system */
+  .input {
+    @apply block w-full px-3 py-2 text-sm bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-lg shadow-soft focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200;
+  }
+  
+  .input-lg {
+    @apply input px-4 py-3 text-base;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply badge bg-success-100 text-success-800 dark:bg-success-900/30 dark:text-success-300;
+  }
+  
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-800 dark:bg-warning-900/30 dark:text-warning-300;
+  }
+  
+  .badge-error {
+    @apply badge bg-error-100 text-error-800 dark:bg-error-900/30 dark:text-error-300;
+  }
+  
+  .badge-info {
+    @apply badge bg-primary-100 text-primary-800 dark:bg-primary-900/30 dark:text-primary-300;
+  }
+
+  /* Method badges for API endpoints */
+  .method-badge {
+    @apply inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold uppercase tracking-wide;
+  }
+  
+  .method-get {
+    @apply method-badge bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-400;
+  }
+  
+  .method-post {
+    @apply method-badge bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400;
+  }
+  
+  .method-put {
+    @apply method-badge bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-400;
+  }
+  
+  .method-delete {
+    @apply method-badge bg-error-100 text-error-700 dark:bg-error-900/30 dark:text-error-400;
+  }
+
+  /* Sidebar styling inspired by Notion */
+  .sidebar-item {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200;
+  }
+  
+  .sidebar-item-active {
+    @apply sidebar-item bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300;
+  }
+  
+  .sidebar-item-inactive {
+    @apply sidebar-item text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100;
+  }
+
+  /* Typography system */
+  .heading-1 {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100;
+  }
+  
+  .heading-2 {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100;
+  }
+  
+  .heading-3 {
+    @apply text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100;
+  }
+  
+  .heading-4 {
+    @apply text-lg sm:text-xl font-semibold text-neutral-900 dark:text-neutral-100;
+  }
+  
+  .body-large {
+    @apply text-lg text-neutral-700 dark:text-neutral-300;
+  }
+  
+  .body {
+    @apply text-base text-neutral-600 dark:text-neutral-400;
+  }
+  
+  .body-small {
+    @apply text-sm text-neutral-500 dark:text-neutral-500;
+  }
+  
+  .caption {
+    @apply text-xs text-neutral-500 dark:text-neutral-500 uppercase tracking-wide font-medium;
+  }
+
+  /* Code styling */
+  .code-block {
+    @apply bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-4 font-mono text-sm overflow-x-auto;
+  }
+  
+  .code-inline {
+    @apply bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  /* Loading states */
+  .skeleton {
+    @apply animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded;
+  }
+  
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+  
+  .shimmer::after {
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    content: '';
+  }
+
+  /* Focus states */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900;
+  }
+
+  /* Animations */
+  .animate-in {
+    @apply animate-fade-in;
+  }
+  
+  .animate-up {
+    @apply animate-slide-up;
+  }
+  
+  .animate-scale {
+    @apply animate-scale-in;
+  }
+}
+
+/* Dark mode improvements */
+.dark {
+  color-scheme: dark;
+}
+
+/* Layout utilities */
+.layout-container {
+  @apply min-h-screen bg-neutral-50 dark:bg-neutral-950;
+  background-image: var(--tw-gradient-to-r), url("data:image/svg+xml,%3csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3e%3cg fill='none' fill-rule='evenodd'%3e%3cg fill='%23f1f5f9' fill-opacity='0.4'%3e%3ccircle cx='30' cy='30' r='1'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e");
+}
+
+.dark .layout-container {
+  background-image: var(--tw-gradient-to-r), url("data:image/svg+xml,%3csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3e%3cg fill='none' fill-rule='evenodd'%3e%3cg fill='%23334155' fill-opacity='0.4'%3e%3ccircle cx='30' cy='30' r='1'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e");
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
